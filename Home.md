@@ -4,7 +4,6 @@ usage and development of ROBINS.
 ## How to use ROBINS
 
 - [Quickstart](https://github.com/sebascert/robins/wiki/Quickstart)
-- [Configurations](https://github.com/sebascert/robins/wiki/Configurations)
 - [ROBINS Parseable Languages](https://github.com/sebascert/robins/wiki/Parseable-Languages)
 
 ## Dev Documentation
