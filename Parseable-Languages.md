@@ -42,4 +42,3 @@ Robot move 2 blocks then rotate 90 degrees after that move 1 block.
 Robot would you be so kind to rotate 45 degrees then please move 3 blocks.
 robot please move 5 blocks after that please rotate 180 degrees.
 ```
-
