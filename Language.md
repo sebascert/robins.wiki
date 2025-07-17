@@ -23,26 +23,49 @@ mov-instruction -> ins-mov-verb blocks-arg
 rot-instruction -> ins-rot-verb degrees-arg
 ...
 
-blocks-arg -> numeric-expression "mtr"
-degrees-arg -> numeric-expression "deg"
+blocks-arg -> arithmetic-expression "mtr"
+degrees-arg -> arithmetic-expression "deg"
 ...
 
-conjunction -> ", then" | , after that"" | ...
-polite-words -> "please" | "would you be so kind to" | ...
+conjunction -> ", then" | ", and then" | ...
+polite-words -> "please" | "would you please"
 ```
 
 Here are some examples of the language that can be parsed by the example
 configuration:
 
-```
+```bash
+./build/robins -i <<EOF
 robot move 3 mtr.
 robot please rotate 90 deg.
-Robot move 2 mtr then rotate 45 deg.
-Robot would you be so kind to move 1 block after that rotate 90 deg.
-robot please move 4 mtr then would you be so kind to rotate 30 deg.
-Robot move 2 mtr then rotate 90 deg after that move 1 block.
-Robot would you be so kind to rotate 45 deg then please move 3 mtr.
-robot please move 5 mtr after that please rotate 180 deg.
+Robot move 2 mtr, then rotate 270 deg.
+Robot would you please move 1 mtr, and then rotate 90 deg.
+robot please move 4 mtr, and then rotate 360 deg.
+Robot move 2 mtr, then rotate 90 deg, and then move 1 mtr.
+Robot would you please rotate 270 deg, then please move 3 mtr.
+robot please move 5 mtr, and then please rotate 180 deg.
+EOF
+```
+
+Which translates to;
+
+```
+robins
+mov 3
+rot 90
+mov 2
+rot 270
+mov 1
+rot 90
+mov 4
+rot 360
+mov 2
+rot 90
+mov 1
+rot 270
+mov 3
+mov 5
+rot 180
 ```
 
 ## Debugging with AST
