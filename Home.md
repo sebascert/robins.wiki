@@ -5,4 +5,4 @@ and development of ROBINS.
 
 - [Dependencies](https://github.com/sebascert/robins/wiki/Dependencies)
 - [Configuration](https://github.com/sebascert/robins/wiki/Configuration)
-- [ROBINS Parseable Languages](https://github.com/sebascert/robins/wiki/Parseable-Languages)
+- [ROBINS Language](https://github.com/sebascert/robins/wiki/Language)
