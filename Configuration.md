@@ -74,7 +74,7 @@ ROBINS_INS(`mnemonic', verb', `arguments')
 
 ### Parameters:
 
-- `mnemonic`: short identifier for compiled instruction. Must be a valid C
+- `mnemonic`: identifier of the translated instruction. Must be a valid C
   variable name.
 - `verb`: keyword token for this instruction.
 - `arguments`: list of argument identifiers (space-separated or
