@@ -62,7 +62,12 @@ ROBINS_ARG(`arg_id', type', unit', semantic_validation')
 - `unit`: suffix after the argument value.
 - `semantic_validation`: C code block to validate the value semantically, must
   return true or false, the "val" identifier represents a variable of the
-  argument specified type holding it's value.
+  argument specified type holding it's value. Use the `sserror` function to
+  print your custom errors, by providing the same arguments one would provide to
+  `printf`.
+
+> Read the
+> [man page on printf](https://man7.org/linux/man-pages/man3/printf.3.html).
 
 ## Instructions
 
