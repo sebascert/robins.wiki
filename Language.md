@@ -68,6 +68,56 @@ mov 5
 rot 180
 ```
 
+## Arithmetic
+
+ROBINS can evaluate not only number literals, but also arithmetic expressions
+involving them, so that the translated output only contains this evaluation.
+Currently ROBINS only recognizes the basic arithmetic operators and parenthesis
+for associativity `-+*/ ()`.
+
+The value of the evaluated argument depends on it's type (read about them in the
+[configuration of arguments](Configuration#Arguments)), integer types truncate
+the decimals of the resulting operations, exactly like C, while decimal types
+don't, and the output of decimal types always include it's decimal portion.
+
+Examples:
+
+```bash
+./build/robins -i <<EOF
+robot move 3 + 4 * 2 mtr.
+robot move (1 + 2) * (3 - 4) mtr.
+robot move 10 / (2 + 3) mtr.
+robot move 5 * (6 + 7) - 8 mtr.
+robot move (8 - 3) * (4 + 2) mtr.
+EOF
+
+make # build robins with the blocks argument to decimal
+
+./build/robins -i << EOF
+robot move 7 + 3 * (10 / (12 / (3 + 1) - 1)) mtr.
+robot move (14 + 2) * 3 - 6 / 2 mtr.
+robot move 18 / 3 + (4 * 2) mtr.
+robot move (9 + 3) / (2 * (1 + 1)) mtr.
+robot move ((5 + 3) * 2 - 4) / 2 mtr.
+EOF
+```
+
+Which translates to:
+
+```
+mov 11
+mov -3
+mov 2
+mov 57
+mov 30
+// blocks type changed to decimal
+mov 22.00
+mov 45.00
+mov 14.00
+mov 3.00
+mov 6.00
+```
+
 ## Debugging with AST
 
 ROBINS can output the Abstract Syntax Tree (AST) it parses, into a graphviz
